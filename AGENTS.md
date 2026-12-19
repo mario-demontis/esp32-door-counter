@@ -11,7 +11,7 @@ Freenove ESP32-S3 CAM performs local machine vision; a Raspberry Pi hosts Mosqui
 
 ## Structure
 
-`README.md` is the current MVP specification. Firmware, HA configuration, build tooling and automated tests have yet to be introduced.
+`README.md` is the current MVP specification. `firmware/` contains the initial Zephyr C application. `BUILD.md` documents compilation. `west.yml` is an optional T2 workspace manifest, pinning Zephyr and its required modules. HA configuration and automated tests have yet to be introduced.
 
 ## Where to look
 
@@ -49,4 +49,15 @@ Freenove ESP32-S3 CAM performs local machine vision; a Raspberry Pi hosts Mosqui
 - Acceptance target: at least 38/40 crossings counted exactly once in the correct direction and 0/10 turnbacks producing events.
 - Exercise closely spaced crossings, opposing traffic and sudden lighting changes; initial assumptions are one person at a time and adequate lighting.
 
-No build, flash or automated test commands are defined yet.
+## Development environment
+
+- Keep the firmware independent of workspace topology (T1, T2 or T3) and resolve dependencies through the standard Zephyr build system. Avoid hard-coded workspace paths.
+- The firmware uses C, Zephyr 4.5.1 and SDK 1.0.1 with the ESP32-S3 Xtensa toolchain.
+- See `BUILD.md` for prerequisites and commands. On the current development machine, activate the environment and build from the repository root:
+
+```bash
+source ~/.venvs/zephyr-4.5/bin/activate
+west build -b esp32s3_devkitc/esp32s3/procpu -d build firmware
+```
+
+Use the generic `esp32s3_devkitc/esp32s3/procpu` board for toolchain smoke tests until the Freenove board configuration exists. The initial firmware prints `Hello World!` on startup.

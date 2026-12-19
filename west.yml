@@ -1,0 +1,18 @@
+manifest:
+  version: "1.2"
+  projects:
+    - name: zephyr
+      url: https://github.com/zephyrproject-rtos/zephyr
+      revision: v4.5.1
+      clone-depth: 1
+      import:
+        path-prefix: zephyr-deps
+        name-allowlist:
+          - hal_espressif
+          - hal_xtensa
+          - picolibc
+          - mbedtls
+          - tf-psa-crypto
+          - tf-psa-crypto-drivers
+  self:
+    path: esp32-door-counter
