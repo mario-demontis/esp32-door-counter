@@ -57,7 +57,8 @@ Freenove ESP32-S3 CAM performs local machine vision; a Raspberry Pi hosts Mosqui
 
 ```bash
 source ~/.venvs/zephyr-4.5/bin/activate
-west build -b esp32s3_devkitc/esp32s3/procpu -d build firmware
+west build -b esp32s3_devkitc/esp32s3/procpu -d build/esp32s3 firmware
+west build -b native_sim/native/64 -d build/native_sim firmware
 ```
 
-Use the generic `esp32s3_devkitc/esp32s3/procpu` board for toolchain smoke tests until the Freenove board configuration exists. The initial firmware prints `Hello World!` on startup.
+Use the generic `esp32s3_devkitc/esp32s3/procpu` board for toolchain smoke tests until the Freenove board configuration exists. Use `native_sim/native/64` for host simulation without hardware. The initial firmware prints `Hello World!` on startup.
